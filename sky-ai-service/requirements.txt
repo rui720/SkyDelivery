@@ -1,0 +1,27 @@
+fastapi==0.115.0
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# 向量数据库
+chromadb>=0.5.0
+
+# 嵌入模型 (HuggingFace 格式, sentence-transformers 加载, GPU 加速 via PyTorch CUDA)
+sentence-transformers>=3.0.0
+# torch CUDA 版需单独安装: pip install torch --index-url https://download.pytorch.org/whl/cu121
+
+# 缓存
+redis==5.2.0
+
+# LLM (OpenAI SDK 用于调用 DeepSeek)
+openai==1.51.0
+
+# HTTP 客户端 (调用 Java 后端)
+httpx==0.27.2
+
+# 测试
+pytest==8.3.3
+pytest-asyncio==0.24.0
+
+# 工具
+python-dotenv==1.0.1

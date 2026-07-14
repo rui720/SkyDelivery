@@ -1,0 +1,54 @@
+# ============================================
+# 本地开发环境敏感配置模板
+# ============================================
+# 使用说明：
+# 1. 复制此文件为 application-local.properties
+# 2. 填入你自己的密钥
+# 3. application-local.properties 不会被提交到 Git
+
+# 阿里云 OSS
+OSS_ENDPOINT=https://oss-cn-qingdao.aliyuncs.com
+OSS_BUCKET_NAME=your-bucket-name
+OSS_ACCESS_KEY_ID=your-access-key-id
+OSS_ACCESS_KEY_SECRET=your-access-key-secret
+
+# 微信小程序
+WECHAT_APPID=your-wechat-appid
+WECHAT_SECRET=your-wechat-secret
+
+# 阿里云短信
+SMS_ACCESS_KEY_ID=your-sms-access-key-id
+SMS_ACCESS_KEY_SECRET=your-sms-access-key-secret
+SMS_SIGN_NAME=your-sign-name
+SMS_TEMPLATE_CODE=your-template-code
+
+# 支付宝（沙箱）
+ALIPAY_ENABLED=false
+ALIPAY_APP_ID=your-alipay-app-id
+ALIPAY_APP_PRIVATE_KEY=your-alipay-private-key
+ALIPAY_APP_CERT_PATH=classpath:cert/appCertPublicKey.crt
+ALIPAY_CERT_PATH=classpath:cert/alipayCertPublicKey_RSA2.crt
+ALIPAY_ROOT_CERT_PATH=classpath:cert/alipayRootCert.crt
+ALIPAY_NOTIFY_URL=http://localhost:8080/api/payment/alipay/notify
+ALIPAY_RETURN_URL=http://localhost:8080/api/payment/alipay/return
+
+# JWT
+JWT_SECRET_KEY=your-jwt-secret-key-base64-encoded
+DEFAULT_PASSWORD=123456
+
+# 数据库
+DATASOURCE_URL=jdbc:mysql://localhost:3306/sky_take_out?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+DATASOURCE_USERNAME=root
+DATASOURCE_PASSWORD=your-database-password
+
+# Redis
+REDIS_HOST=localhost
+REDIS_PORT=6379
+REDIS_PASSWORD=
+REDIS_DATABASE=0
+
+# RabbitMQ
+RABBITMQ_HOST=localhost
+RABBITMQ_PORT=5672
+RABBITMQ_USERNAME=guest
+RABBITMQ_PASSWORD=your-rabbitmq-password

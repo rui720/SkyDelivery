@@ -1,0 +1,50 @@
+import { ElMessageBox, ElMessage } from 'element-plus'
+import { deleteCategory, toggleCategoryStatus } from '@/api/categoryApi.ts'
+
+export function useCategoryActions(onSuccess: () => void) {
+    const handleDelete = async (id: number, name: string) => {
+        try {
+            await ElMessageBox.confirm(`确定要删除分类「${name}」吗？`, '删除确认', {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                type: 'warning'
+            })
+
+            await deleteCategory(id)
+            ElMessage.success('删除成功')
+            onSuccess()
+        } catch (error) {
+            if (error !== 'cancel') {
+                ElMessage.error('删除失败')
+                console.error(error)
+            }
+        }
+    }
+
+    const handleToggleStatus = async (id: number, currentStatus: number) => {
+        const newStatus = currentStatus === 1 ? 0 : 1
+        const statusText = newStatus === 1 ? '启用' : '禁用'
+
+        try {
+            await ElMessageBox.confirm(`确定要${statusText}该分类吗？`, `${statusText}确认`, {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                type: 'warning'
+            })
+
+            await toggleCategoryStatus(id, newStatus)
+            ElMessage.success(`${statusText}成功`)
+            onSuccess()
+        } catch (error) {
+            if (error !== 'cancel') {
+                ElMessage.error(`${statusText}失败`)
+                console.error(error)
+            }
+        }
+    }
+
+    return {
+        handleDelete,
+        handleToggleStatus
+    }
+}

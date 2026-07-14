@@ -1,0 +1,48 @@
+# .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+
+# Environment (敏感信息，不要提交)
+.env
+.env.*
+.env.local
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+
+# Logs
+*.log
+debug.log
+
+# Vector database local data
+chroma_data/
+
+# 本地模型文件（太大，不要提交）
+model/
+modes/
+*.bin
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.gguf

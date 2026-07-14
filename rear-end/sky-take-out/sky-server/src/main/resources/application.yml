@@ -1,0 +1,20 @@
+# ============================================
+# 苍穹外卖 —— 配置入口
+# 通过 spring.config.import 按功能拆分加载各模块
+# 修改配置时请到对应的 config/*.yml 文件中查找
+# ============================================
+spring:
+  # ---- 环境选择 ----
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev,local}   # 默认激活 dev + local（本地敏感配置）；生产部署时设置 SPRING_PROFILES_ACTIVE=prod
+  # ---- 按功能拆分的配置文件 ----
+  config:
+    import:
+      - classpath:config/datasource.yml     # 数据源：MySQL + Redis + MyBatis
+      - classpath:config/auth.yml           # 认证安全：JWT + 登录策略 + CORS
+      - classpath:config/thirdparty.yml     # 第三方 API：OSS + 支付宝 + 微信 + 短信
+      - classpath:config/business.yml       # 业务配置：支付 + 上传 + 服务器地址
+      - classpath:config/logging.yml        # 日志配置
+      - classpath:config/rabbitmq.yml       # RabbitMQ 消息队列
+      - classpath:config/actuator.yml       # Actuator 监控指标
+      - classpath:config/performance.yml   # 性能优化配置

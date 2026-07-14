@@ -1,0 +1,158 @@
+.history-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.loading-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-wrap {
+  padding: 100rpx 0;
+}
+
+.order-list {
+  height: calc(100vh - 100rpx);
+  padding: 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.order-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.order-number {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.card-body {
+  margin-bottom: 16rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.info-text {
+  font-size: 28rpx;
+  color: #333;
+  margin-left: 12rpx;
+  flex: 1;
+}
+
+.time-text {
+  color: #999;
+  font-size: 26rpx;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.order-amount {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1989fa;
+}
+
+.no-more {
+  text-align: center;
+  color: #999;
+  font-size: 24rpx;
+  padding: 30rpx 0;
+}
+
+.detail-content {
+  padding: 30rpx;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.detail-title {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.detail-dishes {
+  margin: 20rpx 0;
+  padding: 24rpx;
+  background: #f9f9f9;
+  border-radius: 16rpx;
+}
+
+.detail-sub-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.detail-dish {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.dish-name {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.dish-num {
+  font-size: 26rpx;
+  color: #999;
+  margin-right: 20rpx;
+}
+
+.dish-price {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.detail-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-top: 1rpx solid #eee;
+  font-size: 30rpx;
+}
+
+.total-price {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #1989fa;
+}

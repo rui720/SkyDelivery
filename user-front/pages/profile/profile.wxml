@@ -1,0 +1,56 @@
+<view class="profile-page">
+  <view class="user-header">
+    <view class="avatar-wrap">
+      <van-icon name="manager-o" size="48px" color="#1989fa" />
+    </view>
+    <view class="user-info">
+      <text class="user-name">{{ userInfo.name || '未登录' }}</text>
+      <text class="user-phone" wx:if="{{ userInfo.phone }}">{{ userInfo.phone }}</text>
+    </view>
+  </view>
+
+  <van-cell-group inset custom-class="menu-group">
+    <van-cell title="我的订单" is-link icon="orders-o" link-type="switchTab" url="/pages/orders/orders" />
+    <van-cell title="收货地址" is-link icon="location-o" bindtap="goAddress" />
+    <van-cell title="我的购物车" is-link icon="shopping-cart-o" link-type="switchTab" url="/pages/cart/cart" />
+    <van-cell title="我的收藏" is-link icon="like-o" bindtap="goToFavorites" />
+    <van-cell title="我的评价" is-link icon="chat-o" url="/pages/myReviews/myReviews" />
+    <van-cell title="我的优惠券" is-link icon="coupon-o" url="/pages/coupons/coupons" />
+    <van-cell title="我的退款" is-link icon="refund-o" bindtap="goToRefunds" />
+  </van-cell-group>
+
+  <van-cell-group inset custom-class="menu-group">
+    <van-cell title="关于我们" is-link icon="info-o" bindtap="showAbout" />
+    <van-cell title="AI客服" is-link icon="service-o" bindtap="goToAIChat" />
+    <van-cell title="电话客服" is-link icon="phone-o" bindtap="contactService" />
+    <van-cell title="退出登录" is-link icon="revoke" bindtap="onLogout" />
+  </van-cell-group>
+
+  <view class="address-section">
+    <view class="section-header">
+      <text class="section-title">收货地址</text>
+      <text class="section-add" bindtap="addNewAddress">+ 新增</text>
+    </view>
+    <view wx:if="{{ addressList.length === 0 }}" class="address-empty-tip">
+      <text>暂无收货地址，点击右上角"新增"添加</text>
+    </view>
+    <view class="address-item" wx:for="{{ addressList }}" wx:key="id">
+      <view class="address-item-info" bindtap="editAddress" data-item="{{ item }}">
+        <view class="address-item-top">
+          <text class="address-item-name">{{ item.consignee }}</text>
+          <text class="address-item-phone">{{ item.phone }}</text>
+          <van-tag wx:if="{{ item.isDefault === 1 }}" type="primary" size="medium">默认</van-tag>
+        </view>
+        <text class="address-item-detail">{{ item.provinceName }}{{ item.cityName }}{{ item.districtName }}{{ item.detail }}</text>
+      </view>
+      <view class="address-item-actions">
+        <van-icon name="delete-o" size="20px" color="#ee0a24" bindtap="deleteAddress" data-id="{{ item.id }}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 地址表单弹窗 - 使用通用组件 -->
+  <van-popup show="{{ showAddressForm }}" position="bottom" round closeable bind:close="hideAddressForm" custom-style="max-height: 80vh">
+    <address-form id="address-form" show="{{ showAddressForm }}" address-data="{{ editAddressData }}" bind:save="onAddressSave" bind:close="hideAddressForm" />
+  </van-popup>
+</view>

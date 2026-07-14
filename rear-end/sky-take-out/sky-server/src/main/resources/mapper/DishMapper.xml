@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sky.mapper.DishMapper">
+
+    <resultMap id="DishPageVOMap" type="com.sky.vo.dish.DishPageVO">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="category_name" property="categoryName"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="price" property="price"/>
+        <result column="image" property="image"/>
+        <result column="description" property="description"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <collection property="flavors" ofType="java.lang.String">
+            <result column="flavor"/>
+        </collection>
+    </resultMap>
+
+    <select id="queryPage" resultType="com.sky.vo.dish.DishPageVO">
+        SELECT
+        d.id,
+        d.name,
+        d.category_id,
+        c.name as category_name,
+        d.price,
+        d.image,
+        d.description,
+        d.status,
+        d.create_time,
+        d.update_time
+        FROM dish d
+        LEFT JOIN category c ON d.category_id = c.id
+        WHERE 1=1
+        <if test="name != null and name != ''">
+            AND d.name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="categoryId != null">
+            AND d.category_id = #{categoryId}
+        </if>
+        <if test="status != null">
+            AND d.status = #{status}
+        </if>
+        ORDER BY d.create_time DESC
+    </select>
+
+    <select id="selectDetailById" resultType="com.sky.vo.dish.DishPageVO">
+        SELECT
+            d.id,
+            d.name,
+            d.category_id,
+            c.name as category_name,
+            d.price,
+            d.image,
+            d.description,
+            d.status,
+            d.create_time,
+            d.update_time
+        FROM dish d
+                 LEFT JOIN category c ON d.category_id = c.id
+        WHERE d.id = #{id}
+    </select>
+
+    <select id="countByNameExcludeId" resultType="int">
+        SELECT COUNT(*)
+        FROM dish
+        WHERE name = #{name}
+          AND id != #{excludeId}
+    </select>
+
+    <delete id="deleteFlavorsByDishId">
+        DELETE FROM dish_flavor_relation
+        WHERE dish_id = #{dishId}
+    </delete>
+
+    <insert id="insertFlavorRelation">
+        INSERT INTO dish_flavor_relation (dish_id, flavor_id)
+        VALUES (#{dishId}, #{flavorId})
+    </insert>
+
+    <select id="selectFlavorsByDishId" resultType="java.lang.String">
+        SELECT df.name AS flavor
+        FROM dish_flavor_relation dfr
+                 LEFT JOIN dish_flavor df ON dfr.flavor_id = df.id
+        WHERE dfr.dish_id = #{dishId}
+    </select>
+
+    <select id="selectFlavorByName" resultType="com.sky.entity.DishFlavor">
+        SELECT id, name, value
+        FROM dish_flavor
+        WHERE name = #{name}
+        LIMIT 1
+    </select>
+
+    <insert id="insertFlavorRecord" parameterType="com.sky.entity.DishFlavor" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO dish_flavor (name, value)
+        VALUES (#{name}, #{value})
+    </insert>
+
+    <select id="searchDish" resultType="com.sky.vo.dish.DishSimpleVO">
+        SELECT
+            d.id,
+            d.name,
+            d.price,
+            d.image,
+            d.description,
+            d.category_id,
+            d.status,
+            c.name as category_name
+        FROM dish d
+        LEFT JOIN category c ON d.category_id = c.id
+        WHERE 1=1
+        <if test="name != null and name != ''">
+            AND d.name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="status != null">
+            AND d.status = #{status}
+        </if>
+        <if test="categoryId != null">
+            AND d.category_id = #{categoryId}
+        </if>
+        ORDER BY d.create_time DESC
+        LIMIT 50
+    </select>
+
+</mapper>

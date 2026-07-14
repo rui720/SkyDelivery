@@ -1,0 +1,63 @@
+<view class="login-page">
+  <view class="bg-top">
+    <view class="bg-circle bg-circle-1"></view>
+    <view class="bg-circle bg-circle-2"></view>
+  </view>
+
+  <view class="content">
+    <view class="brand">
+      <view class="brand-icon">
+        <image src="/images/logo.png" mode="aspectFit" class="brand-img"></image>
+      </view>
+      <text class="brand-name">苍穹配送</text>
+      <text class="brand-desc">骑手工作台</text>
+    </view>
+
+    <view class="login-section">
+      <view class="input-row">
+        <view class="input-icon">
+          <van-icon name="contact" size="22px" color="#999" />
+        </view>
+        <input
+          class="login-input"
+          placeholder="请输入用户名"
+          value="{{username}}"
+          bindinput="onUsernameInput"
+          maxlength="50"
+        />
+      </view>
+      <view class="input-row">
+        <view class="input-icon">
+          <van-icon name="lock" size="22px" color="#999" />
+        </view>
+        <input
+          class="login-input"
+          type="password"
+          placeholder="请输入密码"
+          value="{{password}}"
+          bindinput="onPasswordInput"
+          maxlength="100"
+        />
+      </view>
+
+      <button class="btn-login" bindtap="onLogin" loading="{{loading}}">
+        <text wx:if="{{!loading}}">登 录</text>
+        <text wx:else>登录中...</text>
+      </button>
+
+      <view class="agreement-row">
+        <view class="agreement-check" bindtap="onToggleAgree">
+          <view class="check-box {{agreed ? 'checked' : ''}}">
+            <text class="check-icon" wx:if="{{agreed}}">✓</text>
+          </view>
+        </view>
+        <view class="agreement-text-wrap">
+          <text class="agreement-text">我已阅读并同意</text>
+          <text class="agreement-link" bindtap="onShowUserAgreement">《用户协议》</text>
+          <text class="agreement-text">和</text>
+          <text class="agreement-link" bindtap="onShowPrivacyPolicy">《隐私政策》</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

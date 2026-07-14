@@ -1,0 +1,39 @@
+<view class="exception-page">
+  <view class="section">
+    <text class="section-title">订单ID</text>
+    <input class="input-field" placeholder="请输入订单ID" type="number" value="{{orderId}}" bindinput="onOrderIdInput" />
+  </view>
+
+  <view class="section">
+    <text class="section-title">异常类型</text>
+    <view class="type-list">
+      <view class="type-item {{type === item.value ? 'active' : ''}}"
+            wx:for="{{typeOptions}}" wx:key="value"
+            bindtap="onTypeChange" data-value="{{item.value}}">
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">异常描述</text>
+    <textarea class="textarea-field" placeholder="请描述异常情况..." maxlength="500" value="{{description}}" bindinput="onDescInput" />
+  </view>
+
+  <view class="section">
+    <text class="section-title">上传图片（选填，最多3张）</text>
+    <view class="image-list">
+      <view class="image-item" wx:for="{{images}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" class="preview-img" />
+        <view class="remove-img" bindtap="removeImage" data-index="{{index}}">×</view>
+      </view>
+      <view class="add-image" bindtap="chooseImage" wx:if="{{images.length < 3}}">
+        <text class="add-icon">+</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submitException">
+    {{submitting ? '提交中...' : '提交上报'}}
+  </view>
+</view>

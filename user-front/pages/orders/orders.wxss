@@ -1,0 +1,690 @@
+.orders-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f5f5f5;
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.orders-page .van-tabs {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.orders-page .van-tabs__wrap {
+  overflow: hidden !important;
+}
+
+.order-list {
+  flex: 1;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.loading-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 60rpx 0;
+}
+
+.empty-wrap {
+  padding: 100rpx 0;
+}
+
+.order-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.order-number {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.rider-info-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  margin: 16rpx 0;
+  background: linear-gradient(135deg, #e8f4fd, #f0f5ff);
+  border-radius: 12rpx;
+  border-left: 6rpx solid #1989fa;
+}
+
+.rider-info-bar.waiting {
+  background: linear-gradient(135deg, #fff7e6, #fffbe6);
+  border-left-color: #faad14;
+}
+
+.rider-info-left {
+  display: flex;
+  align-items: center;
+}
+
+.rider-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.rider-info-text {
+  font-size: 26rpx;
+  color: #1989fa;
+  font-weight: 600;
+}
+
+.rider-info-bar.waiting .rider-info-text {
+  color: #faad14;
+}
+
+.cancel-info-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  margin: 16rpx 0;
+  background: linear-gradient(135deg, #fff1f0, #fff2f0);
+  border-radius: 12rpx;
+  border-left: 6rpx solid #ff4d4f;
+}
+
+.cancel-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.cancel-reason-text {
+  font-size: 26rpx;
+  color: #ff4d4f;
+  font-weight: 500;
+}
+
+.refund-info-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  margin: 16rpx 0;
+  background: linear-gradient(135deg, #fff7e6, #fffbe6);
+  border-radius: 12rpx;
+  border-left: 6rpx solid #faad14;
+}
+
+.refund-text {
+  font-size: 26rpx;
+  color: #faad14;
+  font-weight: 600;
+  margin-left: 12rpx;
+}
+
+.detail-cancel-section {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  margin: 16rpx 0;
+  background: linear-gradient(135deg, #fff1f0, #fff2f0);
+  border-radius: 12rpx;
+  border-left: 6rpx solid #ff4d4f;
+}
+
+.detail-cancel-text {
+  font-size: 28rpx;
+  color: #ff4d4f;
+  font-weight: 500;
+  margin-left: 12rpx;
+}
+
+.order-dishes {
+  padding: 16rpx 0;
+}
+
+.dish-row {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 0;
+}
+
+.dish-thumb {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.dish-info-row {
+  flex: 1;
+  margin-left: 16rpx;
+}
+
+.dish-name-row {
+  font-size: 26rpx;
+  color: #333;
+  display: block;
+}
+
+.dish-num-row {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.dish-price-row {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.order-footer-left {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.order-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.order-total {
+  font-size: 28rpx;
+  color: #1989fa;
+  font-weight: 700;
+  margin-top: 4rpx;
+}
+
+.order-actions {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.action-btn {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.action-btn.danger {
+  color: #ff4d4f;
+  border: 1rpx solid #ff4d4f;
+  background: #fff;
+}
+
+.action-btn.primary {
+  color: #fff;
+  background: #1989fa;
+}
+
+.action-btn.warning {
+  color: #faad14;
+  border: 1rpx solid #faad14;
+  background: #fff;
+}
+
+.no-more {
+  text-align: center;
+  padding: 30rpx;
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+.detail-content {
+  padding: 30rpx;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.detail-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.detail-rider-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  margin-bottom: 20rpx;
+  background: linear-gradient(135deg, #e8f4fd, #f0f5ff);
+  border-radius: 12rpx;
+}
+
+.detail-rider-section.waiting {
+  background: linear-gradient(135deg, #fff7e6, #fffbe6);
+  justify-content: flex-start;
+}
+
+.detail-rider-info {
+  display: flex;
+  align-items: center;
+}
+
+.detail-rider-text {
+  font-size: 28rpx;
+  color: #1989fa;
+  font-weight: 600;
+  margin-left: 12rpx;
+}
+
+.detail-rider-section.waiting .detail-rider-text {
+  color: #faad14;
+}
+
+.detail-dishes {
+  margin-top: 24rpx;
+}
+
+.detail-sub-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.detail-dish-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.detail-dish-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.detail-dish-info {
+  flex: 1;
+  margin-left: 16rpx;
+}
+
+.detail-dish-name {
+  font-size: 26rpx;
+  color: #333;
+  display: block;
+}
+
+.detail-dish-flavor {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.detail-dish-right {
+  text-align: right;
+}
+
+.detail-dish-price {
+  font-size: 26rpx;
+  color: #1989fa;
+  font-weight: 700;
+  display: block;
+}
+
+.detail-dish-num {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.detail-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  margin-top: 16rpx;
+  border-top: 2rpx solid #f0f0f0;
+}
+
+.detail-total-label {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+.detail-total-price {
+  font-size: 36rpx;
+  color: #1989fa;
+  font-weight: 700;
+}
+
+.map-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.map-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.map-hint {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.rider-map {
+  flex: 1;
+  width: 100%;
+}
+
+.order-footer-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.reviewed-tag {
+  font-size: 20rpx;
+  color: #52c41a;
+  background: #f6ffed;
+  border: 1rpx solid #b7eb8f;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+}
+
+.detail-review-section {
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx solid #f0f0f0;
+}
+
+.review-card {
+  background: #fafafa;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-top: 12rpx;
+}
+
+.review-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.review-stars {
+  display: flex;
+  gap: 4rpx;
+}
+
+.review-star {
+  font-size: 28rpx;
+  color: #ddd;
+}
+
+.review-star.active {
+  color: #f7ba2a;
+}
+
+.review-rating-num {
+  font-size: 26rpx;
+  color: #f7ba2a;
+  font-weight: 600;
+}
+
+.review-content-text {
+  font-size: 26rpx;
+  color: #333;
+  margin-top: 12rpx;
+  display: block;
+  line-height: 1.6;
+}
+
+.review-images {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 12rpx;
+  flex-wrap: wrap;
+}
+
+.review-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+}
+
+.review-reply {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: #e6f7ff;
+  border-radius: 8rpx;
+  border-left: 4rpx solid #1989fa;
+}
+
+.review-reply-label {
+  font-size: 24rpx;
+  color: #1989fa;
+  font-weight: 600;
+}
+
+.review-reply-text {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.review-time {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 12rpx;
+  display: block;
+}
+
+.detail-no-review {
+  margin-top: 24rpx;
+  padding: 30rpx;
+  text-align: center;
+  background: #fafafa;
+  border-radius: 12rpx;
+}
+
+.no-review-text {
+  font-size: 26rpx;
+  color: #999;
+  display: block;
+}
+
+.go-review-btn {
+  display: inline-block;
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #fff;
+  background: #1989fa;
+  padding: 12rpx 40rpx;
+  border-radius: 24rpx;
+}
+
+/* 退款相关样式 */
+.detail-refund-section {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 20rpx 24rpx;
+  margin: 16rpx 0;
+  background: linear-gradient(135deg, #fff7e6, #fffbe6);
+  border-radius: 12rpx;
+  border-left: 6rpx solid #faad14;
+}
+
+.detail-refund-info {
+  flex: 1;
+  margin-left: 12rpx;
+}
+
+.detail-refund-section .detail-refund-text {
+  font-size: 28rpx;
+  color: #faad14;
+  font-weight: 600;
+}
+
+.detail-refund-reason {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.detail-refund-reply {
+  font-size: 24rpx;
+  color: #1989fa;
+  margin-top: 8rpx;
+  display: block;
+  background: #e6f7ff;
+  padding: 10rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.detail-refund-btn-wrap {
+  margin-top: 24rpx;
+  padding: 0 0 20rpx;
+}
+
+.refund-btn {
+  text-align: center;
+  font-size: 28rpx;
+  color: #ff4d4f;
+  border: 1rpx solid #ff4d4f;
+  padding: 16rpx 0;
+  border-radius: 12rpx;
+  background: #fff;
+}
+
+.refund-popup-content {
+  padding: 30rpx;
+}
+
+.refund-popup-header {
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.refund-popup-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.refund-popup-body {
+  margin-bottom: 30rpx;
+}
+
+.refund-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  color: #333;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+}
+
+.refund-popup-footer {
+  display: flex;
+  gap: 20rpx;
+}
+
+/* 退款凭证图片上传 */
+.refund-images-section {
+  margin-top: 24rpx;
+}
+
+.refund-images-label {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.refund-images-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.refund-image-item {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+}
+
+.refund-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+.refund-image-del {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background: rgba(0,0,0,0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.refund-image-uploader {
+  width: 150rpx;
+  height: 150rpx;
+  border: 2rpx dashed #ddd;
+  border-radius: 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+}
+
+.uploader-text {
+  font-size: 22rpx;
+  color: #ccc;
+  margin-top: 8rpx;
+}

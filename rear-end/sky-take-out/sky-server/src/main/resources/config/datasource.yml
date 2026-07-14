@@ -1,0 +1,73 @@
+# ============================================
+# 数据源配置：MySQL + Redis + MyBatis-Plus
+# ============================================
+
+# ========== 开发环境 ==========
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver    # MySQL 驱动
+    url: ${DATASOURCE_URL:jdbc:mysql://localhost:3306/sky_take_out?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DATASOURCE_USERNAME:root}           # 数据库用户名
+    password: ${DATASOURCE_PASSWORD}                # 数据库密码（从环境变量读取）
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}                 # Redis 主机地址
+      port: ${REDIS_PORT:6379}                      # Redis 端口
+      password: ${REDIS_PASSWORD:}                  # Redis 密码（从环境变量读取，无密码留空）
+      database: ${REDIS_DATABASE:0}                 # Redis 库编号
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000
+      key-prefix: "sky:cache:"
+      cache-null-values: false
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 开发时打印 SQL 日志
+    map-underscore-to-camel-case: true                     # 下划线自动转驼峰
+    database-id: mysql                                      # 数据库标识
+  global-config:
+    db-config:
+      id-type: auto                              # 主键自增
+      logic-delete-value: 1                      # 逻辑删除标记（已删）
+      logic-not-delete-value: 0                  # 逻辑删除标记（未删）
+  mapper-locations: classpath*:/mapper/**/*.xml  # Mapper XML 扫描路径
+  type-aliases-package: com.sky.entity            # 实体类包路径
+
+# ========== 生产环境 ==========
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver    # MySQL 驱动
+    url: ${DATASOURCE_URL}                          # 数据库 JDBC 连接地址
+    username: ${DATASOURCE_USERNAME}                # 数据库用户名
+    password: ${DATASOURCE_PASSWORD}                # 数据库密码
+  data:
+    redis:
+      host: ${REDIS_HOST}         # Redis 主机地址
+      port: ${REDIS_PORT}         # Redis 端口
+      database: ${REDIS_DATABASE} # Redis 库编号
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000
+      key-prefix: "sky:cache:"
+      cache-null-values: false
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true                     # 下划线自动转驼峰
+    database-id: mysql                                      # 数据库标识
+  global-config:
+    db-config:
+      id-type: auto                              # 主键自增
+      logic-delete-value: 1                      # 逻辑删除标记（已删）
+      logic-not-delete-value: 0                  # 逻辑删除标记（未删）
+  mapper-locations: classpath*:/mapper/**/*.xml  # Mapper XML 扫描路径
+  type-aliases-package: com.sky.entity

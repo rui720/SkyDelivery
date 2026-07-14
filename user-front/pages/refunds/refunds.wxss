@@ -1,0 +1,157 @@
+.refunds-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.loading-box,
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-top: 20rpx;
+}
+
+.refund-list {
+  padding: 20rpx;
+}
+
+.refund-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.refund-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.refund-order-no {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.refund-card-body {
+  padding: 16rpx 0;
+}
+
+.refund-info-row {
+  display: flex;
+  margin-bottom: 10rpx;
+}
+
+.refund-info-label {
+  font-size: 24rpx;
+  color: #999;
+  width: 60rpx;
+  flex-shrink: 0;
+}
+
+.refund-info-value {
+  font-size: 26rpx;
+  color: #333;
+  flex: 1;
+  line-height: 1.5;
+}
+
+.refund-info-value.reply {
+  color: #1989fa;
+}
+
+.refund-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.refund-amount {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1989fa;
+}
+
+.refund-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.detail-content {
+  padding: 30rpx;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.detail-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.detail-section {
+  margin-bottom: 24rpx;
+}
+
+.detail-sub-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.detail-text {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.6;
+  display: block;
+}
+
+.detail-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.detail-img {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 8rpx;
+}
+
+.reply-card {
+  background: #e6f7ff;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  border-left: 4rpx solid #1989fa;
+}
+
+.reply-text {
+  font-size: 26rpx;
+  color: #1989fa;
+  line-height: 1.5;
+  display: block;
+}

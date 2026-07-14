@@ -1,0 +1,72 @@
+<view class="refunds-page">
+  <view wx:if="{{ loading }}" class="loading-box">
+    <van-loading size="24px" color="#1989fa">加载中...</van-loading>
+  </view>
+
+  <view wx:elif="{{ refundList.length === 0 }}" class="empty-box">
+    <text class="empty-icon">🔄</text>
+    <text class="empty-text">暂无退款记录</text>
+  </view>
+
+  <view wx:else class="refund-list">
+    <view class="refund-card" wx:for="{{ refundList }}" wx:key="id" bindtap="showDetail" data-order="{{ item }}">
+      <view class="refund-card-header">
+        <text class="refund-order-no">{{ item.number || item.orderNo }}</text>
+        <van-tag type="{{ item.refundStatus === 1 ? 'success' : (item.refundStatus === 2 ? 'danger' : 'warning') }}" size="medium">
+          {{ item.refundStatus === 0 ? (item.refundType === 1 ? '退款取货中' : '退款审核中') : (item.refundStatus === 1 ? '已退款' : '退款已拒绝') }}
+        </van-tag>
+      </view>
+
+      <view class="refund-card-body">
+        <view class="refund-info-row">
+          <text class="refund-info-label">原因</text>
+          <text class="refund-info-value">{{ item.refundReason }}</text>
+        </view>
+        <view class="refund-info-row" wx:if="{{ item.refundReply }}">
+          <text class="refund-info-label">回复</text>
+          <text class="refund-info-value reply">{{ item.refundReply }}</text>
+        </view>
+      </view>
+
+      <view class="refund-card-footer">
+        <text class="refund-amount">¥{{ item.amount }}</text>
+        <text class="refund-time">{{ formatTime(item.orderTime) }}</text>
+      </view>
+    </view>
+  </view>
+
+  <van-popup show="{{ showDetailModal }}" position="bottom" round closeable bind:close="hideDetail" custom-style="max-height: 80vh">
+    <view class="detail-content" wx:if="{{ currentOrder }}">
+      <view class="detail-header">
+        <text class="detail-title">退款详情</text>
+        <van-tag type="{{ currentOrder.refundStatus === 1 ? 'success' : (currentOrder.refundStatus === 2 ? 'danger' : 'warning') }}" size="large">
+          {{ currentOrder.refundStatus === 0 ? '退款审核中' : (currentOrder.refundStatus === 1 ? '已退款' : '退款已拒绝') }}
+        </van-tag>
+      </view>
+
+      <view class="detail-section">
+        <text class="detail-sub-title">退款原因</text>
+        <text class="detail-text">{{ currentOrder.refundReason }}</text>
+        <view class="detail-images" wx:if="{{ currentOrder.refundImages }}">
+          <image class="detail-img" wx:for="{{ currentOrder.refundImages.split(',') }}" wx:key="*this" src="{{ item }}" mode="aspectFill" />
+        </view>
+      </view>
+
+      <view class="detail-section" wx:if="{{ currentOrder.refundReply }}">
+        <text class="detail-sub-title">商家回复</text>
+        <view class="reply-card">
+          <text class="reply-text">{{ currentOrder.refundReply }}</text>
+        </view>
+      </view>
+
+      <view class="detail-section">
+        <text class="detail-sub-title">订单信息</text>
+        <van-cell-group inset>
+          <van-cell title="订单金额" value="¥{{ currentOrder.amount }}" />
+          <van-cell title="下单时间" value="{{ formatTime(currentOrder.orderTime) }}" />
+          <van-cell title="退款时间" value="{{ currentOrder.refundCompletedTime ? formatTime(currentOrder.refundCompletedTime) : '-' }}" />
+        </van-cell-group>
+      </view>
+    </view>
+  </van-popup>
+</view>

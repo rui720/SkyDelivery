@@ -1,0 +1,104 @@
+# ================================
+# 敏感配置文件（绝不能提交到 Git）
+# ================================
+.env
+.env.*
+*.env
+application-local.properties
+application-*-local.properties
+application-local.yml
+application-*-local.yml
+# 保留脱敏示例文件
+!.env.example
+!application-local.properties.example
+!application-dev-local.yml.example
+
+# SSL 证书 / 私钥
+ssl/
+*.pem
+*.key
+*.crt
+*.p12
+
+# ================================
+# 模型文件与向量库（体积过大）
+# ================================
+sky-ai-service/model/
+sky-ai-service/chroma_data/
+*.bin
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.gguf
+
+# ================================
+# Java 构建产物
+# ================================
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.settings/
+.project
+.classpath
+
+# ================================
+# Python 构建产物
+# ================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# ================================
+# Node / 前端构建产物
+# ================================
+node_modules/
+miniprogram_npm/
+dist/
+.cache/
+
+# ================================
+# IDE 配置
+# ================================
+.idea/
+.vscode/
+.workbuddy/
+*.swp
+*.swo
+*~
+
+# ================================
+# 操作系统
+# ================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ================================
+# 日志
+# ================================
+*.log
+logs/
+
+# ================================
+# 与本项目无关的个人文件
+# ================================
+简历/
+generate_resume.py
+CustomerService.md
+debug.md
+job.md
+2.6
+4.44
+
+# Docker
+.dockerignore

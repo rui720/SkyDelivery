@@ -1,0 +1,27 @@
+<view class="favorites-page">
+  <view class="page-header">
+    <view class="back-btn" bindtap="goBack">←</view>
+    <text class="page-title">我的收藏</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{favorites.length === 0}}" class="empty-box">
+    <text class="empty-icon">💝</text>
+    <text class="empty-text">暂无收藏</text>
+  </view>
+
+  <view wx:else class="favorite-list">
+    <view class="favorite-item" wx:for="{{favorites}}" wx:key="id">
+      <view class="item-info">
+        <text class="item-name">{{item.dishId ? '菜品' : '套餐'}} ID: {{item.dishId || item.setmealId}}</text>
+        <text class="item-time">{{item.createTime}}</text>
+      </view>
+      <view class="remove-btn" bindtap="removeFav" data-dishid="{{item.dishId}}" data-setmealid="{{item.setmealId}}">
+        取消收藏
+      </view>
+    </view>
+  </view>
+</view>

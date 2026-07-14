@@ -1,0 +1,12 @@
+<view class="notification-bar {{ visible ? 'show' : '' }}" 
+      bindtouchstart="onTouchStart" 
+      bindtouchmove="onTouchMove" 
+      bindtouchend="onTouchEnd"
+      animation="{{ animData }}">
+  <view class="notification-content">
+    <view class="notification-icon">
+      <van-icon name="volume-o" size="18" color="#fff" />
+    </view>
+    <view class="notification-text">{{ text }}</view>
+  </view>
+</view>

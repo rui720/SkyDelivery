@@ -1,0 +1,49 @@
+# ============================================
+# Actuator 监控指标配置
+# ============================================
+
+# ========== 开发环境 ==========
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+    prometheus:
+      enabled: true
+  metrics:
+    tags:
+      application: sky-take-out
+    export:
+      prometheus:
+        enabled: true
+
+# ========== 生产环境 ==========
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+    prometheus:
+      enabled: true
+  metrics:
+    tags:
+      application: sky-take-out
+    export:
+      prometheus:
+        enabled: true

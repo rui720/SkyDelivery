@@ -1,0 +1,133 @@
+# ============================================
+# 性能优化配置：连接池 + Tomcat + 缓存
+# 苍穹外卖 - 高并发调优参数
+# ============================================
+
+# ========== 开发环境 ==========
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  # ---- HikariCP 连接池调优 ----
+  datasource:
+    hikari:
+      # 核心参数
+      maximum-pool-size: 20                    # 最大连接数（根据并发调整）
+      minimum-idle: 5                          # 最小空闲连接
+      idle-timeout: 300000                     # 空闲超时（5分钟）
+      connection-timeout: 10000                # 连接超时（10秒）
+      max-lifetime: 1200000                    # 连接最大存活时间（20分钟）
+      # 性能优化
+      pool-name: SkyHikariPool
+      connection-test-query: SELECT 1          # 心跳检测 SQL
+      validation-timeout: 3000                 # 心跳超时（3秒）
+      leak-detection-threshold: 60000          # 连接泄漏检测（60秒）
+      is-auto-commit: true
+      cache-prep-stmts: true                   # 启用 PreparedStatement 缓存
+      prep-stmt-cache-size: 500                # PS 缓存大小
+      prep-stmt-cache-sql-limit: 2048          # SQL 缓存上限
+      use-server-prep-stmts: true              # 启用服务端预编译
+
+  # ---- Tomcat 嵌入式容器调优 ----
+  server:
+    tomcat:
+      # 线程池
+      threads:
+        max: 200                               # 最大工作线程
+        min-spare: 20                          # 最小空闲线程
+      # 连接器
+      max-connections: 10000                   # 最大连接数
+      accept-count: 100                        # 请求队列长度
+      connection-timeout: 10000                # 连接超时（10秒）
+      keep-alive-timeout: 30000                # Keep-Alive 超时（30秒）
+      max-keep-alive-requests: 100             # 单连接最大请求数
+      # 优化
+      processor-cache: 200                     # 处理器缓存
+      uri-encoding: UTF-8
+      use-relative-redirects: true
+      relaxed-path-chars: "[]|"
+      relaxed-query-chars: "[]|"
+
+  # ---- Redis 缓存调优 ----
+  data:
+    redis:
+      # 连接池（需要 commons-pool2 依赖）
+      lettuce:
+        pool:
+          enabled: true
+          max-active: 16                       # 最大连接数
+          max-idle: 8                          # 最大空闲连接
+          min-idle: 4                          # 最小空闲连接
+          max-wait: 5000                       # 获取连接最大等待时间（5秒）
+        shutdown-timeout: 200ms                # 关闭超时
+
+  # ---- Spring Cache 缓存配置 ----
+  cache:
+    type: redis
+    redis:
+      time-to-live: ${CACHE_TTL:3600000}       # 缓存 TTL（默认1小时）
+      key-prefix: "sky:cache:"
+      cache-null-values: false                 # 不缓存空值（防止缓存穿透）
+      use-key-prefix: true
+
+# ========== 生产环境 ==========
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  # ---- HikariCP 连接池调优（生产） ----
+  datasource:
+    hikari:
+      maximum-pool-size: ${HIKARI_MAX_POOL:50}           # 最大连接数
+      minimum-idle: ${HIKARI_MIN_IDLE:10}                # 最小空闲连接
+      idle-timeout: 300000
+      connection-timeout: 10000
+      max-lifetime: 1200000
+      pool-name: SkyHikariPool
+      connection-test-query: SELECT 1
+      validation-timeout: 3000
+      leak-detection-threshold: 60000
+      is-auto-commit: true
+      cache-prep-stmts: true
+      prep-stmt-cache-size: 500
+      prep-stmt-cache-sql-limit: 2048
+      use-server-prep-stmts: true
+
+  # ---- Tomcat 嵌入式容器调优（生产） ----
+  server:
+    tomcat:
+      threads:
+        max: ${TOMCAT_MAX_THREADS:200}                   # 最大工作线程
+        min-spare: ${TOMCAT_MIN_SPARE:20}                # 最小空闲线程
+      max-connections: ${TOMCAT_MAX_CONNECTIONS:10000}   # 最大连接数
+      accept-count: ${TOMCAT_ACCEPT_COUNT:100}           # 请求队列长度
+      connection-timeout: 10000
+      keep-alive-timeout: 30000
+      max-keep-alive-requests: 100
+      processor-cache: 200
+      uri-encoding: UTF-8
+
+  # ---- Redis 缓存调优（生产） ----
+  data:
+    redis:
+      lettuce:
+        pool:
+          enabled: true
+          max-active: ${REDIS_POOL_MAX:16}
+          max-idle: ${REDIS_POOL_MAX_IDLE:8}
+          min-idle: ${REDIS_POOL_MIN_IDLE:4}
+          max-wait: 5000
+        shutdown-timeout: 200ms
+
+  # ---- Spring Cache ----
+  cache:
+    type: redis
+    redis:
+      time-to-live: ${CACHE_TTL:3600000}
+      key-prefix: "sky:cache:"
+      cache-null-values: false
+      use-key-prefix: true

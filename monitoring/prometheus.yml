@@ -1,0 +1,23 @@
+# ============================================
+# Prometheus 监控配置文件
+# 苍穹外卖 - 开发/演示环境
+# ============================================
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Spring Boot 应用指标
+  - job_name: 'sky-take-out'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['backend:8080']
+        labels:
+          application: 'sky-take-out'
+
+  # RabbitMQ 指标（需开启 RabbitMQ Prometheus 插件）
+  - job_name: 'rabbitmq'
+    static_configs:
+      - targets: ['rabbitmq:15692']
+        labels:
+          application: 'rabbitmq'

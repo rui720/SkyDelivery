@@ -1,0 +1,118 @@
+.profile-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.user-header {
+  background: linear-gradient(135deg, #1989fa, #2b6cb0);
+  padding: 60rpx 40rpx;
+  display: flex;
+  align-items: center;
+}
+
+.avatar-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-info {
+  margin-left: 30rpx;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #fff;
+  display: block;
+}
+
+.user-phone {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 8rpx;
+  display: block;
+}
+
+.menu-group {
+  margin-top: 20rpx !important;
+}
+
+.address-section {
+  margin: 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.section-add {
+  font-size: 26rpx;
+  color: #1989fa;
+}
+
+.address-empty-tip {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 26rpx;
+}
+
+.address-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.address-item:last-child {
+  border-bottom: none;
+}
+
+.address-item-info {
+  flex: 1;
+}
+
+.address-item-top {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.address-item-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.address-item-phone {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.address-item-detail {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.address-item-actions {
+  padding-left: 20rpx;
+}

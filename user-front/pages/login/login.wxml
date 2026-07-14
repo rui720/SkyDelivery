@@ -1,0 +1,90 @@
+<!--pages/login/login.wxml-->
+<view class="login-page">
+  <view class="bg-top">
+    <view class="bg-circle bg-circle-1"></view>
+    <view class="bg-circle bg-circle-2"></view>
+  </view>
+
+  <view class="content">
+    <view class="brand">
+      <view class="brand-icon">
+        <image src="/images/logo.png" mode="aspectFit" class="brand-img"></image>
+      </view>
+      <text class="brand-name">苍穹外卖</text>
+      <text class="brand-desc">美味即刻送达</text>
+    </view>
+
+    <view class="login-section">
+      <button class="btn-wx-login" bindtap="onWxLogin" loading="{{loading}}">
+        <text wx:if="{{!loading}}">微信一键登录</text>
+        <text wx:else>登录中...</text>
+      </button>
+
+      <view class="agreement-row">
+        <view class="agreement-check" bindtap="onToggleAgree">
+          <view class="check-box {{agreed ? 'checked' : ''}}">
+            <text class="check-icon" wx:if="{{agreed}}">✓</text>
+          </view>
+        </view>
+        <view class="agreement-text-wrap">
+          <text class="agreement-text">我已阅读并同意</text>
+          <text class="agreement-link" bindtap="onShowUserAgreement">《用户协议》</text>
+          <text class="agreement-text">和</text>
+          <text class="agreement-link" bindtap="onShowPrivacyPolicy">《隐私政策》</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="other-login">
+      <view class="divider-line">
+        <view class="line-left"></view>
+        <text class="divider-text">其他登录方式</text>
+        <view class="line-right"></view>
+      </view>
+      <view class="other-methods">
+        <view class="method-item" bindtap="onPhoneLogin">
+          <view class="method-icon phone-icon">
+            <van-icon name="phone-o" size="24px" color="#1989fa" />
+          </view>
+          <text class="method-label">手机号登录</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="phone-dialog-mask" wx:if="{{showPhoneDialog}}" bindtap="onClosePhoneDialog"></view>
+<view class="phone-dialog {{showPhoneDialog ? 'show' : ''}}" wx:if="{{showPhoneDialog}}">
+  <view class="dialog-header">
+    <text class="dialog-title">手机号登录</text>
+    <view class="dialog-close" bindtap="onClosePhoneDialog">✕</view>
+  </view>
+  <view class="dialog-body">
+    <view class="dialog-input-row">
+      <input 
+        class="dialog-input" 
+        type="number" 
+        placeholder="请输入手机号" 
+        maxlength="11"
+        value="{{phone}}"
+        bindinput="onPhoneInput"
+      />
+    </view>
+    <view class="dialog-input-row code-row">
+      <input 
+        class="dialog-input code-input" 
+        type="number" 
+        placeholder="请输入验证码" 
+        maxlength="6"
+        value="{{smsCode}}"
+        bindinput="onSmsCodeInput"
+      />
+      <view class="btn-sms {{canSendCode ? '' : 'disabled'}}" bindtap="onSendSmsCode">
+        <text>{{codeText}}</text>
+      </view>
+    </view>
+    <button class="btn-dialog-confirm" bindtap="onConfirmPhoneLogin" loading="{{phoneLoading}}">
+      登录
+    </button>
+  </view>
+</view>

@@ -1,0 +1,122 @@
+<view class="delivering-page">
+  <view class="tab-bar">
+    <view class="tab-item {{ tabType === 0 ? 'active' : '' }}" bindtap="switchTab" data-type="0">配送订单</view>
+    <view class="tab-item {{ tabType === 1 ? 'active' : '' }}" bindtap="switchTab" data-type="1">退款取货</view>
+  </view>
+
+  <view wx:if="{{ loading }}" class="loading-wrap">
+    <van-loading size="24px" color="#1989fa">加载中...</van-loading>
+  </view>
+
+  <view wx:if="{{ !loading && orderList.length === 0 }}" class="empty-wrap">
+    <van-empty description="暂无进行中的订单" image="https://img.yzcdn.cn/vant/custom-empty-image.png" />
+  </view>
+
+  <scroll-view class="order-list" scroll-y enhanced show-scrollbar="{{false}}" bindscrolltolower="loadMore">
+    <view class="order-card" wx:for="{{ orderList }}" wx:key="id">
+      <view class="card-header">
+        <text class="order-number">{{ item.number }}</text>
+        <van-tag type="{{ tabType === 1 ? 'danger' : 'primary' }}" size="medium">{{ tabType === 1 ? '退款取货' : item.deliveryStatusText }}</van-tag>
+      </view>
+
+      <view wx:if="{{ tabType === 0 }}" class="step-bar">
+        <van-steps steps="{{ item.steps }}" active="{{ item.activeStep }}" active-color="#1989fa" />
+      </view>
+
+      <view class="card-body">
+        <view class="info-row">
+          <van-icon name="location-o" size="16px" color="#1989fa" />
+          <text class="info-text">{{ item.address }}</text>
+        </view>
+        <view class="info-row">
+          <van-icon name="phone-o" size="16px" color="#1989fa" />
+          <text class="info-text">{{ item.phone }}</text>
+        </view>
+        <view wx:if="{{ tabType === 0 }}" class="info-row">
+          <van-icon name="clock-o" size="16px" color="#ee0a24" />
+          <text class="info-text time-text">{{ item.estimatedDeliveryTime ? '预计 ' + item.estimatedDeliveryTime + ' 送达' : '无预计送达时间' }}</text>
+        </view>
+        <view wx:if="{{ item.pickupTime }}" class="info-row">
+          <van-icon name="todo-list-o" size="16px" color="#07c160" />
+          <text class="info-text time-text">{{ tabType === 1 ? '取货时间' : '取餐时间' }} {{ item.pickupTime }}</text>
+        </view>
+        <view wx:if="{{ tabType === 1 && item.refundReason }}" class="info-row">
+          <van-icon name="info-o" size="16px" color="#ee0a24" />
+          <text class="info-text">退款原因：{{ item.refundReason }}</text>
+        </view>
+      </view>
+
+      <view class="card-footer">
+        <text class="order-amount">¥{{ item.amount }}</text>
+        <view class="card-actions">
+          <van-button size="small" plain type="info" bindtap="callCustomer" data-phone="{{ item.phone }}">联系客户</van-button>
+          <van-button size="small" plain type="primary" bindtap="showUserLocation" data-order="{{ item }}">查看位置</van-button>
+          <van-button wx:if="{{ item.activeStep === 0 }}" size="small" type="warning" bindtap="onPickup" data-id="{{ item.id }}">{{ tabType === 1 ? '已取货' : '已取餐' }}</van-button>
+          <van-button wx:if="{{ item.activeStep === 1 }}" size="small" type="success" bindtap="onComplete" data-id="{{ item.id }}">{{ tabType === 1 ? '已送回' : '已送达' }}</van-button>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{ noMore && orderList.length > 0 }}" class="no-more">— 没有更多了 —</view>
+  </scroll-view>
+
+  <van-popup show="{{ showDetail }}" position="bottom" round closeable bind:close="hideDetail" custom-style="max-height: 80vh">
+    <view class="detail-content" wx:if="{{ currentOrder }}">
+      <view class="detail-header">
+        <text class="detail-title">{{ tabType === 1 ? '退款取货详情' : '订单详情' }}</text>
+        <van-tag type="primary" size="large">{{ tabType === 1 ? '退款取货' : currentOrder.deliveryStatusText }}</van-tag>
+      </view>
+
+      <view wx:if="{{ tabType === 1 && currentOrder.refundReason }}" class="detail-refund-section">
+        <van-icon name="info-o" size="28rpx" color="#ee0a24" />
+        <text class="detail-refund-text">退款原因：{{ currentOrder.refundReason }}</text>
+      </view>
+
+      <van-cell-group inset>
+        <van-cell title="订单号" value="{{ currentOrder.number }}" />
+        <van-cell title="下单时间" value="{{ currentOrder.orderTime }}" />
+        <van-cell title="{{ tabType === 1 ? '取货人' : '收货人' }}" value="{{ currentOrder.consignee }}" />
+        <van-cell title="联系电话" value="{{ currentOrder.phone }}" />
+        <van-cell title="{{ tabType === 1 ? '取货地址' : '收货地址' }}" value="{{ currentOrder.address }}" />
+        <van-cell wx:if="{{ currentOrder.estimatedDeliveryTime }}" title="预计送达" value="{{ currentOrder.estimatedDeliveryTime }}" />
+        <van-cell wx:if="{{ currentOrder.pickupTime }}" title="{{ tabType === 1 ? '取货时间' : '取餐时间' }}" value="{{ currentOrder.pickupTime }}" />
+        <van-cell wx:if="{{ currentOrder.remark }}" title="备注" value="{{ currentOrder.remark }}" />
+      </van-cell-group>
+
+      <view class="detail-dishes">
+        <text class="detail-sub-title">商品明细</text>
+        <view class="detail-dish" wx:for="{{ currentOrder.details }}" wx:for-item="dish" wx:key="id">
+          <text class="dish-name">{{ dish.name }}</text>
+          <text class="dish-num">x{{ dish.number }}</text>
+          <text class="dish-price">¥{{ dish.amount }}</text>
+        </view>
+      </view>
+
+      <view class="detail-total">
+        <text>合计</text>
+        <text class="total-price">¥{{ currentOrder.amount }}</text>
+      </view>
+    </view>
+  </van-popup>
+
+  <van-popup show="{{ showMap }}" position="bottom" round closeable bind:close="hideMap" custom-style="height: 80vh">
+    <view class="map-container">
+      <view class="map-header">
+        <text class="map-title">配送位置</text>
+        <text wx:if="{{ userLocation }}" class="map-address">{{ userLocation.address }}</text>
+      </view>
+      <map
+        class="map-view"
+        latitude="{{ mapLatitude }}"
+        longitude="{{ mapLongitude }}"
+        markers="{{ mapMarkers }}"
+        scale="16"
+        show-location
+        style="width: 100%; height: 500rpx;"
+      />
+      <view class="map-actions">
+        <van-button type="primary" round block icon="location-o" bindtap="navigateToUser">导航到目的地</van-button>
+      </view>
+    </view>
+  </van-popup>
+</view>

@@ -1,0 +1,45 @@
+<view class="cart-page">
+  <!-- 店铺打烊遮罩 -->
+  <view wx:if="{{ shopStatus === 0 }}" class="shop-closed-overlay">
+    <view class="shop-closed-content">
+      <text class="shop-closed-icon">🔒</text>
+      <text class="shop-closed-title">店铺已打烊</text>
+      <text class="shop-closed-desc">当前不在营业时间，暂无法结算</text>
+      <view class="shop-closed-refresh" bindtap="goHome">
+        <text>去首页看看</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{ cartList.length > 0 }}">
+    <view class="cart-header">
+      <text class="cart-title">购物车</text>
+      <text class="cart-clear" bindtap="clearAll">清空</text>
+    </view>
+
+    <view class="cart-list">
+      <view class="cart-item" wx:for="{{ cartList }}" wx:key="id">
+        <image class="cart-item-image" src="{{ item.image }}" mode="aspectFill" lazy-load></image>
+        <view class="cart-item-info">
+          <view class="cart-item-top">
+            <text class="cart-item-name">{{ item.name }}</text>
+            <van-icon name="delete-o" size="20px" color="#999" catchtap="deleteItem" data-id="{{ item.id }}" />
+          </view>
+          <van-tag wx:if="{{ item.dishFlavor }}" plain type="primary" size="medium" custom-style="margin-top: 8rpx">
+            {{ item.dishFlavor }}
+          </van-tag>
+          <view class="cart-item-bottom">
+            <text class="cart-item-price">¥{{ item.amount }}</text>
+            <van-stepper value="{{ item.number }}" min="1" max="99" data-id="{{ item.id }}" data-index="{{ index }}" bind:change="onNumberChange" />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <van-submit-bar price="{{ totalPrice }}" button-text="去结算" bind:submit="onSubmit" tip="{{ false }}" />
+  </view>
+
+  <van-empty wx:else description="购物车是空的" image="https://img.yzcdn.cn/vant/custom-empty-image.png">
+    <van-button type="primary" size="small" round bindtap="goHome">去点餐</van-button>
+  </van-empty>
+</view>

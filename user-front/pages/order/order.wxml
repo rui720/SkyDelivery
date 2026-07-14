@@ -1,0 +1,140 @@
+<view class="order-page">
+  <view class="back-bar" style="padding-top: {{ statusBarHeight }}px;">
+    <van-icon name="arrow-left" size="20px" color="#fff" bindtap="goBack" />
+    <text class="back-bar-title">提交订单</text>
+    <view style="width: 40rpx;"></view>
+  </view>
+
+  <view class="address-section" bindtap="showAddressPicker">
+    <view wx:if="{{ defaultAddress }}" class="address-card">
+      <van-icon name="location-o" size="20px" color="#1989fa" />
+      <view class="address-info">
+        <view class="address-top">
+          <text class="address-name">{{ defaultAddress.consignee }}</text>
+          <text class="address-phone">{{ defaultAddress.phone }}</text>
+        </view>
+        <text class="address-detail">{{ defaultAddress.provinceName }}{{ defaultAddress.cityName }}{{ defaultAddress.districtName }}{{ defaultAddress.detail }}</text>
+      </view>
+      <van-icon name="arrow" size="16px" color="#999" />
+    </view>
+    <view wx:else class="address-empty">
+      <van-icon name="add-o" size="20px" color="#1989fa" />
+      <text>请添加收货地址</text>
+      <van-icon name="arrow" size="16px" color="#999" />
+    </view>
+  </view>
+
+  <view class="cart-section">
+    <view class="section-title">订单商品</view>
+    <view class="order-item" wx:for="{{ cartList }}" wx:key="id">
+      <image class="order-item-image" src="{{ item.image }}" mode="aspectFill" lazy-load></image>
+      <view class="order-item-info">
+        <text class="order-item-name">{{ item.name }}</text>
+        <van-tag wx:if="{{ item.dishFlavor }}" plain type="primary" size="medium">{{ item.dishFlavor }}</van-tag>
+        <view class="order-item-bottom">
+          <text class="order-item-price">¥{{ item.amount }}</text>
+          <text class="order-item-num">x{{ item.number }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <van-cell-group inset>
+    <van-field label="备注" type="textarea" placeholder="请输入备注信息（选填）" autosize maxlength="200" show-word-limit value="{{ remark }}" bind:change="onRemarkChange" />
+  </van-cell-group>
+
+  <view class="pay-section">
+    <van-cell-group inset>
+      <van-cell title="支付方式">
+        <van-radio-group value="{{ payMethod }}" bind:change="onPayMethodChange" direction="horizontal">
+          <van-radio name="1" checked-color="#1989fa">微信支付</van-radio>
+          <van-radio name="2" checked-color="#1989fa">支付宝</van-radio>
+        </van-radio-group>
+      </van-cell>
+
+      <view class="amount-detail">
+        <view class="amount-row">
+          <text class="amount-label">商品金额</text>
+          <text class="amount-value">¥{{ dishTotalStr }}</text>
+        </view>
+        <view class="amount-row">
+          <text class="amount-label">配送费</text>
+          <text class="amount-value">¥{{ deliveryFeeStr }}</text>
+        </view>
+        <view class="amount-row" wx:if="{{ discount > 0 }}">
+          <text class="amount-label discount">优惠</text>
+          <text class="amount-value discount">-¥{{ discountStr }}</text>
+        </view>
+        <view class="amount-row total-row">
+          <text class="amount-label total">合计</text>
+          <text class="amount-value total">¥{{ totalPriceStr }}</text>
+        </view>
+      </view>
+
+      <van-cell title="优惠券" is-link bindtap="showCouponPicker" value="{{ selectedCoupon ? selectedCoupon.couponName : '选择优惠券' }}" />
+      <van-cell title="预计送达" value="约30-45分钟" />
+    </van-cell-group>
+  </view>
+
+  <view class="submit-bar">
+    <view class="submit-bar-inner">
+      <view class="submit-bar-total">
+        <text class="submit-total-label">合计：</text>
+        <text class="submit-total-price">¥{{ totalPriceStr }}</text>
+      </view>
+      <van-button type="primary" round style="height: 80rpx; min-width: 240rpx;" bindtap="submitOrder">提交订单</van-button>
+    </view>
+  </view>
+
+  <van-popup show="{{ showCouponList }}" position="bottom" round closeable bind:close="hideCouponPicker" custom-style="max-height: 60vh">
+    <view class="coupon-picker">
+      <view class="coupon-picker-header">
+        <text class="coupon-picker-title">选择优惠券</text>
+      </view>
+      <view wx:if="{{ couponList.length === 0 }}" class="coupon-empty">
+        <text>暂无可用优惠券</text>
+      </view>
+      <view class="coupon-list" wx:else>
+        <view class="coupon-option" wx:for="{{ couponList }}" wx:key="id" bindtap="selectCoupon" data-coupon="{{ item }}">
+          <text class="coupon-option-name">{{ item.couponName }}</text>
+          <text class="coupon-option-discount">{{ item.type === 0 ? '¥' + item.discount : item.discount + '折' }}</text>
+          <text class="coupon-option-limit" wx:if="{{ item.minAmount > 0 }}">满¥{{ item.minAmount }}可用</text>
+        </view>
+      </view>
+      <view class="coupon-picker-footer">
+        <van-button size="small" plain type="default" bindtap="clearCoupon">不使用优惠券</van-button>
+      </view>
+    </view>
+  </van-popup>
+
+  <van-popup show="{{ showAddressList }}" position="bottom" round closeable bind:close="hideAddressPicker" custom-style="max-height: 70vh">
+    <view class="address-picker">
+      <view class="picker-header">
+        <text class="picker-title">选择收货地址</text>
+        <text class="picker-add" bindtap="addNewAddress">+ 新增地址</text>
+      </view>
+      <view class="address-list">
+        <view class="address-pick-item {{ selectedAddressId === item.id ? 'active' : '' }}" wx:for="{{ addressList }}" wx:key="id">
+          <view class="address-pick-info" bindtap="selectAddress" data-item="{{ item }}">
+            <view class="address-pick-top">
+              <text class="address-pick-name">{{ item.consignee }}</text>
+              <text class="address-pick-phone">{{ item.phone }}</text>
+              <van-tag wx:if="{{ item.isDefault === 1 }}" type="primary" size="medium">默认</van-tag>
+            </view>
+            <text class="address-pick-detail">{{ item.provinceName }}{{ item.cityName }}{{ item.districtName }}{{ item.detail }}</text>
+          </view>
+          <van-icon name="edit" size="18px" color="#1989fa" catchtap="editAddress" data-item="{{ item }}" />
+        </view>
+      </view>
+      <view wx:if="{{ addressList.length === 0 }}" class="address-empty-tip">
+        <text>暂无收货地址</text>
+        <van-button size="small" type="primary" round bindtap="addNewAddress">新增地址</van-button>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 地址表单弹窗 - 使用通用组件 -->
+  <van-popup show="{{ showAddressForm }}" position="bottom" round closeable bind:close="hideAddressForm" custom-style="max-height: 85vh">
+    <address-form id="address-form" show="{{ showAddressForm }}" address-data="{{ editAddressData }}" bind:save="onAddressSave" bind:close="hideAddressForm" />
+  </van-popup>
+</view>

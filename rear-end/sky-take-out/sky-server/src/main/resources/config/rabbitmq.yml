@@ -1,0 +1,45 @@
+# ============================================
+# RabbitMQ 消息队列配置
+# ============================================
+
+# ========== 开发环境 ==========
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD}
+    virtual-host: /
+    listener:
+      simple:
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 3000
+        concurrency: 2
+        max-concurrency: 5
+
+# ========== 生产环境 ==========
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER}
+    password: ${RABBITMQ_PASSWORD}
+    virtual-host: /
+    listener:
+      simple:
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 3000
+        concurrency: 2
+        max-concurrency: 5

@@ -1,0 +1,40 @@
+.notification-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: linear-gradient(135deg, #1989fa, #07c160);
+  padding: 20rpx 30rpx;
+  padding-top: calc(env(safe-area-inset-top) + 20rpx);
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.12);
+}
+
+.notification-bar.show {
+  transform: translateY(0);
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+}
+
+.notification-icon {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 12rpx;
+}
+
+.notification-text {
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 500;
+  flex: 1;
+  line-height: 1.5;
+}

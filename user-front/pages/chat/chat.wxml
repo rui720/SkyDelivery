@@ -1,0 +1,96 @@
+<view class="chat-container">
+  <!-- 顶部工具栏 -->
+  <view class="chat-toolbar">
+    <view class="toolbar-title">AI智能客服</view>
+    <view class="toolbar-btn" bindtap="onClearChat" wx:if="{{messages.length > 0}}">清空</view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view
+    class="message-list"
+    scroll-y
+    scroll-into-view="{{scrollToId}}"
+    scroll-with-animation
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <!-- 欢迎消息 -->
+    <view class="message-item ai" wx:if="{{messages.length === 0}}">
+      <view class="avatar ai-avatar">🤖</view>
+      <view class="bubble ai-bubble">
+        <view class="welcome-title">您好，我是苍穹外卖AI客服</view>
+        <view class="welcome-desc">我可以帮您：</view>
+        <view class="welcome-list">
+          <view class="welcome-item">🍽️ 推荐菜品、查询菜单</view>
+          <view class="welcome-item">🛒 加购物车、下单</view>
+          <view class="welcome-item">📦 查询订单、取消订单</view>
+          <view class="welcome-item">🚴 查看骑手位置</view>
+          <view class="welcome-item">⭐ 评价订单</view>
+          <view class="welcome-item">💬 问答咨询</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 消息气泡 -->
+    <view
+      wx:for="{{messages}}"
+      wx:key="id"
+      id="msg-{{item.id}}"
+      class="message-item {{item.role === 'user' ? 'user' : 'ai'}}"
+    >
+      <view class="avatar {{item.role === 'user' ? 'user-avatar' : 'ai-avatar'}}">
+        {{item.role === 'user' ? '😊' : '🤖'}}
+      </view>
+      <view class="bubble {{item.role === 'user' ? 'user-bubble' : 'ai-bubble'}}">
+        <text class="bubble-text" user-select="{{true}}" space="nbsp">{{item.content}}</text>
+      </view>
+    </view>
+
+    <!-- 正在输入指示器 -->
+    <view class="message-item ai" wx:if="{{loading}}">
+      <view class="avatar ai-avatar">🤖</view>
+      <view class="bubble ai-bubble typing">
+        <view class="typing-dot"></view>
+        <view class="typing-dot"></view>
+        <view class="typing-dot"></view>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="scroll-bottom" id="scroll-bottom"></view>
+  </scroll-view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions" wx:if="{{messages.length === 0 && !loading}}">
+    <view class="quick-btn" bindtap="onQuickAction" data-text="给我推荐几道菜">🍽️ 推荐菜品</view>
+    <view class="quick-btn" bindtap="onQuickAction" data-text="查看我的订单">📦 我的订单</view>
+    <view class="quick-btn" bindtap="onQuickAction" data-text="有什么好吃的">😋 有什么好吃的</view>
+    <view class="quick-btn" bindtap="onQuickAction" data-text="配送范围是多少">📍 配送范围</view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <textarea
+      class="message-input"
+      placeholder="输入您的问题..."
+      value="{{inputValue}}"
+      bindinput="onInput"
+      bindconfirm="onSend"
+      confirm-type="send"
+      adjust-position
+      auto-height
+      maxlength="500"
+      show-confirm-bar="{{false}}"
+      disabled="{{loading}}"
+    ></textarea>
+    <view class="input-meta">
+      <text class="char-count" wx:if="{{inputValue.length > 400}}">{{inputValue.length}}/500</text>
+    </view>
+    <view
+      class="send-btn {{(inputValue && !loading) ? 'active' : ''}}"
+      bindtap="onSend"
+    >
+      {{loading ? '...' : '发送'}}
+    </view>
+  </view>
+</view>

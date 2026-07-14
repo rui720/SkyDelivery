@@ -1,0 +1,197 @@
+<view class="home-page">
+  <view class="page-top-bar {{ shopStatus === 0 ? 'closed' : '' }}">
+    <view class="bar-left" bindtap="loadShopStatus">
+      <text class="bar-dot"></text>
+      <text class="bar-status">{{ shopStatus === 1 ? '营业中' : '已打烊' }}</text>
+    </view>
+    <view class="bar-right" wx:if="{{ notices.length > 0 }}" bindtap="showMarqueeNotice">
+      <view class="bar-marquee-wrap">
+        <text class="bar-marquee">{{ marqueeText }}</text>
+        <text class="bar-marquee">{{ marqueeText }}</text>
+      </view>
+    </view>
+  </view>
+
+  <van-search value="{{ searchKeyword }}" placeholder="搜索菜品" use-action-slot bind:change="onSearchChange" bind:search="onSearch" bind:cancel="onSearchCancel" bind:focus="onSearchFocus" />
+
+  <view class="search-history" wx:if="{{ showSearchHistory }}">
+    <view class="history-header">
+      <text class="history-title">搜索历史</text>
+      <text class="history-clear" bindtap="clearSearchHistory">清空</text>
+    </view>
+    <view class="history-tags">
+      <view class="history-tag" wx:for="{{ searchHistory }}" wx:key="*this" bindtap="onHistoryTap" data-keyword="{{ item }}">
+        {{ item }}
+      </view>
+    </view>
+  </view>
+
+  <van-tabs active="{{ currentCategory }}" bind:change="onCategoryChange" color="#1989fa" title-active-color="#1989fa" swipeable>
+    <van-tab title="全部" name="0"></van-tab>
+    <van-tab wx:for="{{ categories }}" wx:key="id" title="{{ item.name }}" name="{{ item.id }}"></van-tab>
+  </van-tabs>
+
+  <scroll-view class="dish-list" scroll-y enhanced show-scrollbar="{{false}}">
+    <view wx:if="{{ filteredSetmeals.length > 0 }}" class="section-block">
+      <view class="section-title">
+        <text class="section-title-text">🎯 优惠套餐</text>
+      </view>
+      <scroll-view class="setmeal-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="setmeal-card" wx:for="{{ filteredSetmeals }}" wx:key="id" bindtap="showDishDetail" data-dish="{{ item }}">
+          <image class="setmeal-image" src="{{ item.image }}" mode="aspectFill" lazy-load></image>
+          <view class="favorite-btn" catchtap="toggleFavorite" data-dish="{{item}}">
+            <text class="fav-icon {{item.isFavorite ? 'active' : ''}}">{{item.isFavorite ? '❤️' : '🤍'}}</text>
+          </view>
+          <view class="setmeal-info">
+            <text class="setmeal-name">{{ item.name }}</text>
+            <view class="setmeal-bottom">
+              <text class="setmeal-price">¥{{ item.price }}</text>
+              <van-icon name="add-o" size="22px" color="#1989fa" catchtap="onAddTap" data-dish="{{ item }}" />
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section-block" wx:if="{{ filteredDishes.length > 0 }}">
+      <view class="section-title" wx:if="{{ filteredSetmeals.length > 0 }}">
+        <text class="section-title-text">🍽️ 单品菜品</text>
+      </view>
+      <view class="dish-grid">
+        <view class="dish-item {{item.status === 0 ? 'sold-out' : ''}}" wx:for="{{ filteredDishes }}" wx:key="id" bindtap="showDishDetail" data-dish="{{ item }}">
+          <image class="dish-image" src="{{ item.image }}" mode="aspectFill" lazy-load></image>
+          <view class="sold-out-tag" wx:if="{{item.status === 0}}">售罄</view>
+          <view class="favorite-btn" catchtap="toggleFavorite" data-dish="{{item}}">
+            <text class="fav-icon {{item.isFavorite ? 'active' : ''}}">{{item.isFavorite ? '❤️' : '🤍'}}</text>
+          </view>
+          <view class="dish-info">
+            <text class="dish-name">{{ item.name }}</text>
+            <text class="dish-desc" wx:if="{{ item.description }}">{{ item.description }}</text>
+            <view class="dish-bottom">
+              <text class="dish-price">¥{{ item.price }}</text>
+              <van-icon wx:if="{{item.status !== 0}}" name="add-o" size="22px" color="#1989fa" catchtap="onAddTap" data-dish="{{ item }}" />
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <van-empty wx:if="{{ filteredDishes.length === 0 && filteredSetmeals.length === 0 }}" description="暂无菜品" />
+  </scroll-view>
+
+  <!-- 店铺打烊遮罩 -->
+  <view wx:if="{{ shopStatus === 0 }}" class="shop-closed-overlay" catchtouchmove="preventMove">
+    <view class="shop-closed-content">
+      <text class="shop-closed-icon">🔒</text>
+      <text class="shop-closed-title">店铺已打烊</text>
+      <text class="shop-closed-desc">当前不在营业时间，暂无法下单</text>
+      <view class="shop-closed-refresh" bindtap="loadShopStatus">
+        <van-icon name="replay" size="16px" />
+        <text>点击刷新状态</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="cart-float" bindtap="goToCart">
+    <view class="cart-icon-wrap">
+      <van-icon name="shopping-cart-o" size="24px" color="#fff" />
+      <van-tag wx:if="{{ cartCount > 0 }}" class="cart-count" type="danger" size="small">{{ cartCount > 99 ? '99+' : cartCount }}</van-tag>
+    </view>
+    <text class="cart-float-text">购物车</text>
+  </view>
+
+  <van-popup show="{{ showDishModal }}" position="bottom" round closeable bind:close="hideDishDetail" custom-style="max-height: 80vh">
+    <view class="modal-content" wx:if="{{ currentDish }}">
+      <image class="modal-image" src="{{ currentDish.image }}" mode="aspectFill" lazy-load></image>
+      <view class="modal-info">
+        <text class="modal-name">{{ currentDish.name }}</text>
+        <text class="modal-desc" wx:if="{{ currentDish.description }}">{{ currentDish.description }}</text>
+        <text class="modal-price">¥{{ currentDish.price }}</text>
+
+        <view class="flavor-section" wx:if="{{ currentDish.flavors && currentDish.flavors.length > 0 }}">
+          <text class="sub-title">选择口味 <text class="flavor-required">*</text></text>
+          <view class="flavor-list">
+            <view class="flavor-item {{ selectedFlavorMap[item] ? 'active' : ''}}" wx:for="{{ currentDish.flavors }}" wx:key="*this" bindtap="selectFlavor" data-flavor="{{ item }}">
+              {{ item }}
+            </view>
+          </view>
+        </view>
+
+        <view class="quantity-section">
+          <text class="sub-title">数量</text>
+          <van-stepper value="{{ modalQuantity }}" min="1" max="99" bind:change="onModalQuantityChange" />
+        </view>
+
+        <van-button type="primary" round block custom-style="margin-top: 30rpx" bindtap="addToCartFromModal">
+          加入购物车 ¥{{ modalTotalPrice }}
+        </van-button>
+      </view>
+    </view>
+  </van-popup>
+
+  <van-popup show="{{ showSetmealModal }}" position="bottom" round closeable bind:close="hideSetmealDetail" custom-style="max-height: 80vh">
+    <view class="modal-content" wx:if="{{ currentSetmeal }}">
+      <image class="modal-image" src="{{ currentSetmeal.image }}" mode="aspectFill" lazy-load></image>
+      <view class="modal-info">
+        <text class="modal-name">{{ currentSetmeal.name }}</text>
+        <text class="modal-desc" wx:if="{{ currentSetmeal.description }}">{{ currentSetmeal.description }}</text>
+        <text class="modal-price">¥{{ currentSetmeal.price }}</text>
+
+        <view class="setmeal-dishes-section" wx:if="{{ currentSetmeal.setmealDishes && currentSetmeal.setmealDishes.length > 0 }}">
+          <text class="sub-title">套餐包含</text>
+          <view class="setmeal-dish-list">
+            <view class="setmeal-dish-item" wx:for="{{ currentSetmeal.setmealDishes }}" wx:key="id">
+              <text class="setmeal-dish-name">{{ item.name }}</text>
+              <text class="setmeal-dish-copies">x{{ item.copies }}</text>
+            </view>
+          </view>
+        </view>
+
+        <van-button type="primary" round block custom-style="margin-top: 30rpx" bindtap="addSetmealToCart">
+          加入购物车 ¥{{ currentSetmeal.price }}
+        </van-button>
+      </view>
+    </view>
+  </van-popup>
+
+  <van-popup show="{{ showNoticeModal }}" position="center" round closeable bind:close="hideNoticeDetail" custom-style="width: 85%; max-height: 70vh">
+    <view class="notice-modal-content" wx:if="{{ currentNotice }}">
+      <view class="notice-modal-header">
+        <text class="notice-modal-tag {{ currentNotice.type === 0 ? 'system' : 'activity' }}">{{ currentNotice.type === 0 ? '系统公告' : '活动公告' }}</text>
+        <text class="notice-modal-title">{{ currentNotice.title }}</text>
+      </view>
+      <view class="notice-modal-body">
+        <text class="notice-modal-text">{{ currentNotice.content }}</text>
+      </view>
+      <view class="notice-modal-footer">
+        <text class="notice-modal-time">{{ currentNotice.createTime }}</text>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 首次进入公告欢迎弹窗 -->
+  <van-popup show="{{ showWelcomeNotice }}" position="center" round closeable custom-style="width: 85%; max-height: 75vh" bind:close="dismissWelcomeNotices">
+    <view class="welcome-notice" wx:if="{{ welcomeNotices.length > 0 }}">
+      <view class="welcome-notice-header">
+        <text class="welcome-notice-title">📢 公告</text>
+        <text class="welcome-notice-count">{{ swiperCurrent + 1 }} / {{ welcomeNotices.length }}</text>
+      </view>
+      <swiper class="welcome-swiper" circular indicator-dots="{{ welcomeNotices.length > 1 }}" indicator-color="#ddd" indicator-active-color="#1989fa" current="{{ swiperCurrent }}" bindchange="onSwiperChange">
+        <swiper-item wx:for="{{ welcomeNotices }}" wx:key="id">
+          <view class="welcome-swiper-item">
+            <text class="welcome-item-tag {{ item.type === 0 ? 'system' : 'activity' }}">{{ item.type === 0 ? '系统公告' : '活动公告' }}</text>
+            <text class="welcome-item-title">{{ item.title }}</text>
+            <view class="welcome-item-body">
+              <text class="welcome-item-content">{{ item.content }}</text>
+            </view>
+            <text class="welcome-item-time">{{ item.createTime }}</text>
+          </view>
+        </swiper-item>
+      </swiper>
+      <view class="welcome-notice-footer">
+        <text class="welcome-notice-hint">左右滑动切换公告</text>
+        <view class="welcome-close-btn" bindtap="dismissWelcomeNotices">我知道了</view>
+      </view>
+    </view>
+  </van-popup>
+</view>
